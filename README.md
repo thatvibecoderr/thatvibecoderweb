@@ -23,17 +23,19 @@ src/
     globals.css          colour tokens and shared list styles
     page.tsx             home: the Buddy hero
     projects/page.tsx
-    guides/page.tsx      list of all guides
+    guides/page.tsx      list of the guides marked ready
     [guide]/page.tsx     /bug, /agent, /buddy, /mcp (from content/guides.ts)
   components/
     buddy/VoxelBuddy.tsx 3D Buddy (three.js, client only)
+    guide/               prompt boxes, code blocks and longer guide content
     hero/Hero.tsx        floating nav, name and socials around Buddy
     layout/PageShell.tsx frame for inner pages
     layout/SocialLinks.tsx
   content/               site text: socials, nav, projects, guides
+    bug/                 the BUG guide and the scripts it shows
   lib/voxels.ts          turns the pixel sprite into cubes
 ```
 
 ## Editing content
 
-Text lives in `src/content/`. Add a project to `projects.ts`, or a new comment-keyword guide to `guides.ts` (it appears at `/<slug>` and on `/guides` automatically).
+Text lives in `src/content/`. Add a project to `projects.ts`, or a new comment-keyword guide to `guides.ts` (it appears at `/<slug>` automatically; add `ready: true` to list it on `/guides`).

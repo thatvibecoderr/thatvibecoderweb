@@ -1,3 +1,5 @@
+import { bugGuide } from "./bug/guide";
+
 /**
  * Guide pages for the comment keywords. Each one is served at /<slug>
  * (thatvibecoder.com/bug, /agent, /buddy, /mcp) by src/app/[guide]/page.tsx.
@@ -5,24 +7,35 @@
 export type Guide = {
   slug: string;
   keyword: string;
+  /** Only guides marked ready are listed on /guides. Every guide still has its own page. */
+  ready?: boolean;
   title: string;
   intro: string;
-  steps: { title: string; body: string }[];
+  /** Sections shown above the steps, such as what you need first. */
+  before?: Section[];
+  steps: { title: string; body: string; blocks?: Block[] }[];
+  /** Sections shown below the steps, such as troubleshooting. */
+  after?: Section[];
+  /** Apps to try, each with a prompt people can copy. */
+  apps?: { name: string; note?: string; prompt: string }[];
+  /** Short honest notes shown at the end (limits, privacy). */
+  notes?: string[];
 };
 
+export type Section = { title: string; blocks: Block[] };
+
+/** One piece of a longer guide. Text, notes, list items and table cells can use `code` and **bold**. */
+export type Block =
+  | { type: "text" | "heading" | "note"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean; start?: number }
+  | { type: "flow"; items: string[] }
+  | { type: "table"; head: string[]; rows: string[][] }
+  | { type: "code"; label: string; code: string }
+  /** Code read from a file. The path starts from src/content/. */
+  | { type: "file"; label: string; file: string };
+
 export const guides: Guide[] = [
-  {
-    slug: "bug",
-    keyword: "BUG",
-    title: "AI bug-triage agent setup",
-    intro: "How the agent from EP02 reads a tester's bug and hands me the root cause.",
-    steps: [
-      { title: "Capture the bug", body: "Power Automate saves only the tester's Teams messages to a OneDrive folder." },
-      { title: "Watch the folder", body: "A small watcher notices each new bug file and starts the agent." },
-      { title: "Trace the code", body: "The agent works out whether it is a backend or webapp bug and traces it, read-only." },
-      { title: "Get the report", body: "A notification arrives with the bug, the file, the line and a suggested fix. You decide." },
-    ],
-  },
+  bugGuide,
   {
     slug: "agent",
     keyword: "AGENT",
@@ -47,12 +60,34 @@ export const guides: Guide[] = [
   {
     slug: "mcp",
     keyword: "MCP",
-    title: "Connect Claude to your apps (MCP)",
-    intro: "Model Context Protocol: the kitchen's supplier phone from EP03.",
+    ready: true,
+    title: "Connect Claude to your apps",
+    intro:
+      "MCP means Model Context Protocol: one common plug, like USB-C, so Claude can check your Gmail, Calendar, Drive or GitHub itself. Only the apps you sign in to, and only when you ask. Works on the free plan too.",
     steps: [
-      { title: "Open connectors", body: "In Claude, go to Settings and open Connectors." },
-      { title: "Connect", body: "Turn on Gmail, Google Calendar or Drive and sign in." },
-      { title: "Ask", body: 'Try "What meetings do I have tomorrow?"' },
+      { title: "Open Connectors", body: "On claude.ai or the Claude app, go to Customize, then Connectors." },
+      { title: "Pick an app", body: "Select Discover, search for the app (Gmail, Google Drive and so on) and open it." },
+      { title: "Connect and sign in", body: "Select Connect, sign in to that app and approve the access Claude asks for." },
+      { title: "Turn it on in a chat", body: "In a chat, tap + then Connectors and switch the app on. Then ask, and approve when Claude asks to use it." },
+    ],
+    apps: [
+      { name: "Gmail", prompt: "Summarise my unread emails from today" },
+      { name: "Google Calendar", prompt: "What's on my calendar this week?" },
+      { name: "Google Drive", prompt: "Find my latest resume and list the skills in it" },
+      {
+        name: "GitHub",
+        note: "Listed as GitHub Integration. In a chat, tap + then Add from GitHub and pick a repo. It reads code and files, not commits or issues.",
+        prompt: "Explain how login works in this repo",
+      },
+      {
+        name: "Microsoft 365",
+        note: "Outlook, OneDrive, Teams. Needs a work or school Microsoft account, and your company's admin has to allow it.",
+        prompt: "Summarise my Outlook emails about the project launch",
+      },
+    ],
+    notes: [
+      "Claude can only see what your own account can see, and you can switch an app off in any chat.",
+      "To disconnect, go to Customize, Connectors, open the app and select Disconnect.",
     ],
   },
 ];

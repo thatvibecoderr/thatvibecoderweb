@@ -1,8 +1,9 @@
 import { bugGuide } from "./bug/guide";
+import { safeGuide } from "./safe/guide";
 
 /**
  * Guide pages for the comment keywords. Each one is served at /<slug>
- * (thatvibecoder.com/bug, /agent, /buddy, /mcp) by src/app/[guide]/page.tsx.
+ * (thatvibecoder.com/bug, /agent, /buddy, /mcp, /safe) by src/app/[guide]/page.tsx.
  */
 export type Guide = {
   slug: string;
@@ -31,11 +32,14 @@ export type Block =
   | { type: "flow"; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "code"; label: string; code: string }
+  /** A button that opens an outside page in a new tab. */
+  | { type: "link"; label: string; href: string }
   /** Code read from a file. The path starts from src/content/. */
   | { type: "file"; label: string; file: string };
 
 export const guides: Guide[] = [
   bugGuide,
+  safeGuide,
   {
     slug: "agent",
     keyword: "AGENT",

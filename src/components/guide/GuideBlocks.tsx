@@ -26,6 +26,14 @@ function GuideBlock({ block }: { block: Block }) {
       return <div className={styles.note}>{rich(block.text)}</div>;
     case "code":
       return <CodeBlock label={block.label} code={block.code} />;
+    case "link":
+      return (
+        <p>
+          <a className="button" href={block.href} target="_blank" rel="noopener noreferrer">
+            {block.label} ↗
+          </a>
+        </p>
+      );
     case "file":
       return <CodeBlock label={block.label} code={readContent(block.file)} />;
     case "list": {

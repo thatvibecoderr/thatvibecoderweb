@@ -38,29 +38,7 @@ export type Block =
   | { type: "file"; label: string; file: string };
 
 export const guides: Guide[] = [
-  bugGuide,
   safeGuide,
-  {
-    slug: "agent",
-    keyword: "AGENT",
-    title: "Agents and skills",
-    intro: "The chef and the recipe card from EP01, and the agent I built to make my own work easier.",
-    steps: [
-      { title: "Agent", body: "Plans, uses tools, checks the result and fixes it on its own, like the chef." },
-      { title: "Skill", body: "A written recipe the agent follows for one kind of job, so the result is the same every time." },
-    ],
-  },
-  {
-    slug: "buddy",
-    keyword: "BUDDY",
-    title: "Get Hey Buddy",
-    intro: "The desktop reminder buddy from the intro reel. Download and setup steps go here.",
-    steps: [
-      { title: "Download", body: "Coming soon: a single Windows .exe you can double-click." },
-      { title: "Add a reminder", body: "Type the task, pick In 15 min, In 1 hour, Tomorrow 9 AM or a custom time." },
-      { title: "Meet Buddy", body: "When it is due, Buddy walks in and asks if it is done. No brings him back in five minutes." },
-    ],
-  },
   {
     slug: "mcp",
     keyword: "MCP",
@@ -92,6 +70,28 @@ export const guides: Guide[] = [
     notes: [
       "Claude can only see what your own account can see, and you can switch an app off in any chat.",
       "To disconnect, go to Customize, Connectors, open the app and select Disconnect.",
+    ],
+  },
+  bugGuide,
+  {
+    slug: "agent",
+    keyword: "AGENT",
+    title: "Agents and skills",
+    intro: "The chef and the recipe card from EP01, and the agent I built to make my own work easier.",
+    steps: [
+      { title: "Agent", body: "Plans, uses tools, checks the result and fixes it on its own, like the chef." },
+      { title: "Skill", body: "A written recipe the agent follows for one kind of job, so the result is the same every time." },
+    ],
+  },
+  {
+    slug: "buddy",
+    keyword: "BUDDY",
+    title: "Get Hey Buddy",
+    intro: "The desktop reminder buddy from the intro reel. Download and setup steps go here.",
+    steps: [
+      { title: "Download", body: "Coming soon: a single Windows .exe you can double-click." },
+      { title: "Add a reminder", body: "Type the task, pick In 15 min, In 1 hour, Tomorrow 9 AM or a custom time." },
+      { title: "Meet Buddy", body: "When it is due, Buddy walks in and asks if it is done. No brings him back in five minutes." },
     ],
   },
 ];
